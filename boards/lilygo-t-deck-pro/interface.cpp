@@ -143,9 +143,9 @@ void _setup_gpio() {
     launcherConsoleBegin(115200);
 
     if (1) {
-      /* So we can get early debug info */
-      launcherDelayMs(1000);
-      launcherConsolePrintln("Booting, initial setup");
+        /* So we can get early debug info */
+        launcherDelayMs(1000);
+        launcherConsolePrintln("Booting, initial setup");
     }
 
     // IO
@@ -158,7 +158,11 @@ void _setup_gpio() {
     launcherGpioOutput(BOARD_A7682E_PWRKEY);
     launcherGpioWrite(BOARD_KEYBOARD_LED, LOW);
     launcherGpioWrite(BOARD_MOTOR_PIN, LOW);
-    launcherGpioWrite(BOARD_6609_EN, HIGH);
+    // Keep GSM modem powered off. We don't need it, and we don't want
+    // it to register to network and confuse people trying to call
+    // us. Additionally, on Max variant, this has different meaning
+    // and it controls display backlight.
+    launcherGpioWrite(BOARD_6609_EN, LOW);
     launcherGpioWrite(BOARD_LORA_EN, HIGH);
     launcherGpioWrite(BOARD_GPS_EN, HIGH);
     launcherGpioWrite(BOARD_A7682E_PWRKEY, HIGH);
