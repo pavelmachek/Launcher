@@ -1,0 +1,4 @@
+PATH=$PATH:/fast/pavel/.local/bin
+nice pio run -e lilygo-t-deck-pro &&
+     ~/misc/hw/tdeck/esptool --port /dev/ttyACM0 --baud 921600 write-flash 0x10000 .pio/build/lilygo-t-deck-pro/firmware.bin
+# We probably want to flash from 0 and flash factory.firmware.bin
