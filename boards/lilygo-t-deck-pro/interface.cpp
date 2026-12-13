@@ -142,6 +142,12 @@ void _setup_gpio() {
 
     launcherConsoleBegin(115200);
 
+    if (1) {
+      /* So we can get early debug info */
+      launcherDelayMs(1000);
+      launcherConsolePrintln("Booting, initial setup");
+    }
+
     // IO
     pinMode(0, INPUT_PULLUP);
     launcherGpioOutput(BOARD_KEYBOARD_LED);
